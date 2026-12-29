@@ -298,41 +298,55 @@
   const VIEW_NAMES = {
     overview: "OVERVIEW",
     editor: "AREA EDITOR",
+    visualization: "VISUALIZATION",
     compare: "COMPARISON",
     presets: "PRESETS",
     history: "HISTORY",
     settings: "SETTINGS"
   };
 
-  function openView(viewName) {
-    if (!VIEW_NAMES[viewName]) return;
+  const PAGE_FILES = {
+    overview: "index.html",
+    editor: "editor.html",
+    visualization: "visualization.html",
+    compare: "comparison.html",
+    presets: "presets.html",
+    history: "history.html",
+    settings: "settings.html"
+  };
 
+  function currentPageName() {
+    const file = window.location.pathname.split("/").pop() || "index.html";
+    const entry = Object.entries(PAGE_FILES).find(([, pageFile]) => pageFile === file);
+    return entry ? entry[0] : "overview";
+  }
+
+  function activateCurrentPage() {
+    const pageName = currentPageName();
+    const viewName = pageName === "visualization" ? "editor" : pageName;
     elements.viewPanels.forEach((panel) => {
       panel.classList.toggle("active", panel.dataset.viewPanel === viewName);
     });
-
     elements.navLinks.forEach((link) => {
-      link.classList.toggle("active", link.dataset.view === viewName);
+      link.classList.toggle("active", link.dataset.view === pageName);
+      if (link.dataset.view === pageName) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
+    document.body.dataset.page = pageName;
+    elements.breadcrumb.textContent = VIEW_NAMES[pageName] || "OVERVIEW";
+    if (pageName === "visualization") elements.breadcrumb.textContent = "VISUALIZATION";
+    if (pageName === "history") renderHistory();
+    if (pageName === "compare") renderComparison();
+  }
 
-    elements.breadcrumb.textContent = VIEW_NAMES[viewName];
-
-    if (viewName === "history") {
-      renderHistory();
-    }
-
-    if (viewName === "compare") {
-      renderComparison();
-    }
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  function openView(viewName) {
+    if (!PAGE_FILES[viewName]) return;
+    const target = PAGE_FILES[viewName];
+    const current = window.location.pathname.split("/").pop() || "index.html";
+    if (current !== target) window.location.href = target;
   }
 
   function bindNavigation() {
-    elements.navLinks.forEach((button) => {
-      button.addEventListener("click", () => openView(button.dataset.view));
-    });
-
     $$('[data-open-view]').forEach((button) => {
       button.addEventListener("click", () => openView(button.dataset.openView));
     });
@@ -1016,69 +1030,6 @@
     });
   }
 
-
-  // ------------------------------------------------------------
-  // Первое знакомство с приложением
-  // ------------------------------------------------------------
-  const ONBOARDING_KEY = "areaForge.onboarding.completed.v1";
-  const onboardingSteps = [
-    { view: "overview", title: "Добро пожаловать в Area Forge.", description: "Это веб-лаборатория для экспериментов с областью планшета. Здесь можно изучать размеры и пропорции, не меняя настройки драйвера.", tip: "Начни с обзора: здесь собраны текущие параметры и быстрые переходы.", target: ".overview-grid" },
-    { view: "editor", title: "Редактор области.", description: "Меняй ширину, высоту и смещение. Числа и ползунки связаны между собой — результат обновляется по мере изменения значений.", tip: "Все значения — визуальная модель. Сайт не управляет драйвером Wacom или osu!.", target: ".editor-layout" },
-    { view: "editor", title: "Посмотри визуализацию.", description: "Предпросмотр показывает форму активной области и её соотношение с экраном. Это схема, а не считывание реального планшета.", tip: "Соотношение сторон монитора можно изменить в разделе «Настройки».", target: ".editor-preview-column" },
-    { view: "compare", title: "Сравни два варианта.", description: "Сохрани базовую конфигурацию A и экспериментальную B. Area Forge покажет разницу размеров, пропорций и смещений.", tip: "Сравнение помогает оценивать варианты по цифрам, а не по субъективному рейтингу.", target: ".comparison-grid" },
-    { view: "presets", title: "Пресеты, история и сохранение.", description: "Пресеты дают стартовые варианты, история хранит сохранённые конфигурации, а настройки позволяют экспортировать и импортировать данные.", tip: "Данные хранятся в браузере на этом устройстве. Для переноса на другое устройство используй экспорт JSON.", target: ".preset-grid" }
-  ];
-  let onboardingIndex = 0;
-
-  function showOnboardingStep(index) {
-    onboardingIndex = Math.max(0, Math.min(index, onboardingSteps.length - 1));
-    const step = onboardingSteps[onboardingIndex];
-    openView(step.view);
-    const backdrop = document.querySelector("#onboarding");
-    if (!backdrop) return;
-    document.querySelector("#onboarding-step-label").textContent = `ШАГ ${String(onboardingIndex + 1).padStart(2, "0")} / ${String(onboardingSteps.length).padStart(2, "0")}`;
-    document.querySelector("#onboarding-title").textContent = step.title;
-    document.querySelector("#onboarding-description").textContent = step.description;
-    document.querySelector("#onboarding-tip").textContent = step.tip;
-    document.querySelector("#onboarding-progress-fill").style.width = `${((onboardingIndex + 1) / onboardingSteps.length) * 100}%`;
-    document.querySelector("#onboarding-back").disabled = onboardingIndex === 0;
-    document.querySelector("#onboarding-next").textContent = onboardingIndex === onboardingSteps.length - 1 ? "Завершить ✓" : "Далее →";
-    backdrop.hidden = false;
-    document.body.classList.add("onboarding-open");
-  }
-
-  function closeOnboarding(completed = true) {
-    const backdrop = document.querySelector("#onboarding");
-    if (backdrop) backdrop.hidden = true;
-    document.body.classList.remove("onboarding-open");
-    if (completed) {
-      try { localStorage.setItem(ONBOARDING_KEY, "yes"); } catch (error) { /* storage may be disabled */ }
-    }
-  }
-
-  function bindOnboarding() {
-    const next = document.querySelector("#onboarding-next");
-    const back = document.querySelector("#onboarding-back");
-    const skip = document.querySelector("#onboarding-skip");
-    const close = document.querySelector("#onboarding-close");
-    const restart = document.querySelector("#restart-onboarding");
-    if (!next) return;
-    next.addEventListener("click", () => {
-      if (onboardingIndex >= onboardingSteps.length - 1) closeOnboarding(true);
-      else showOnboardingStep(onboardingIndex + 1);
-    });
-    back.addEventListener("click", () => showOnboardingStep(onboardingIndex - 1));
-    skip.addEventListener("click", () => closeOnboarding(true));
-    close.addEventListener("click", () => closeOnboarding(true));
-    restart?.addEventListener("click", () => showOnboardingStep(0));
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !document.querySelector("#onboarding").hidden) closeOnboarding(true);
-    });
-    let completed = false;
-    try { completed = localStorage.getItem(ONBOARDING_KEY) === "yes"; } catch (error) { completed = true; }
-    if (!completed) window.setTimeout(() => showOnboardingStep(0), 450);
-  }
-
   function initialize() {
     bindNavigation();
     bindEditorInputs();
@@ -1091,11 +1042,11 @@
     bindImportExport();
     bindKeyboardShortcuts();
     bindMotionDetails();
-    bindOnboarding();
 
     syncInputs();
     renderAll();
     renderHistory();
+    activateCurrentPage();
 
     console.info("OSU! Area Forge initialized.");
   }

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101117">
+  <meta name="description" content="OSU Area Forge — локальная лаборатория для настройки и сравнения области графического планшета.">
+  <title>OSU Area Forge — Tablet Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="compare">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="OSU Area Forge — главная">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy">
+          <strong>AREA FORGE</strong>
+          <small>OSU! TABLET LAB</small>
+        </span>
+      </a>
+
+      <div class="sidebar-caption">РАБОЧЕЕ МЕСТО</div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" data-view="overview" href="index.html"><span class="nav-icon">◫</span><span>Обзор</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" data-view="editor" href="editor.html"><span class="nav-icon">⌗</span><span>Редактор области</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" data-view="visualization" href="visualization.html"><span class="nav-icon">▣</span><span>Визуализация</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" data-view="compare" href="comparison.html"><span class="nav-icon">⇄</span><span>Сравнение</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" data-view="presets" href="presets.html"><span class="nav-icon">▤</span><span>Пресеты</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" data-view="history" href="history.html"><span class="nav-icon">◷</span><span>История</span><span class="nav-indicator"></span></a>
+      </nav>
+
+      <div class="sidebar-caption sidebar-caption-spaced">СИСТЕМА</div>
+      <nav class="main-nav" aria-label="Системная навигация">
+        <a class="nav-link" data-view="settings" href="settings.html"><span class="nav-icon">⚙</span><span>Настройки</span><span class="nav-indicator"></span></a>
+        <a class="nav-link support-nav-link" href="https://www.donationalerts.com/r/gnev04" target="_blank" rel="noopener noreferrer"><span class="nav-icon">♡</span><span>Поддержать автора</span><span class="nav-indicator"></span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="connection-dot"></span>
+          <div>
+            <strong>Хранение в браузере</strong>
+            <small>Синхронизация между устройствами не включена</small>
+          </div>
+        </div>
+        <div class="sidebar-version">
+          <span>AREA FORGE</span>
+          <span>v1.0.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <span>WORKSPACE</span>
+          <span class="crumb-separator">/</span>
+          <strong id="breadcrumb-current">OVERVIEW</strong>
+        </div>
+        <div class="topbar-actions">
+          <div class="live-status"><span></span> ВСЁ СОХРАНЕНО</div>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+          <button class="avatar-button" type="button" aria-label="Профиль">AF</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview" data-view-panel="overview">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> TABLET CONFIGURATION / 01</div>
+            <h1>Твоя область.<br><span>Твои правила.</span></h1>
+            <p class="page-description">Настраивай размеры, смотри отображение на экране и сравнивай варианты без случайных изменений в драйвере.</p>
+          </div>
+          <div class="heading-chip"><span class="chip-pulse"></span> EXPERIMENT MODE</div>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel current-config-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-kicker">ТЕКУЩАЯ КОНФИГУРАЦИЯ</div>
+                <h2>Рабочая область</h2>
+              </div>
+              <span class="status-pill status-neutral">LOCAL</span>
+            </div>
+            <div class="config-main-number">
+              <strong id="overview-area-size">90 × 56</strong>
+              <span>мм</span>
+            </div>
+            <div class="config-subline">
+              <span>Соотношение сторон</span>
+              <strong id="overview-ratio">1.61 : 1</strong>
+            </div>
+            <div class="mini-meter-list">
+              <div class="mini-meter-row">
+                <div><span>Ширина</span><strong id="overview-width-percent">59%</strong></div>
+                <div class="mini-meter"><span id="overview-width-meter"></span></div>
+              </div>
+              <div class="mini-meter-row">
+                <div><span>Высота</span><strong id="overview-height-percent">59%</strong></div>
+                <div class="mini-meter"><span id="overview-height-meter"></span></div>
+              </div>
+            </div>
+            <button class="text-action" data-open-view="editor" type="button">Открыть редактор <span>↗</span></button>
+          </article>
+
+          <article class="panel screen-preview-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-kicker">ВИЗУАЛИЗАЦИЯ</div>
+                <h2>От планшета к экрану</h2>
+              </div>
+              <span class="panel-index">01 / 02</span>
+            </div>
+            <div class="overview-preview-wrap">
+              <div class="screen-frame" id="overview-screen-frame">
+                <div class="screen-grid-lines"></div>
+                <div class="screen-active-area" id="overview-screen-area">
+                  <span class="screen-crosshair"></span>
+                  <span class="screen-area-label">ACTIVE AREA</span>
+                </div>
+                <span class="screen-corner screen-corner-tl"></span>
+                <span class="screen-corner screen-corner-br"></span>
+              </div>
+              <div class="preview-caption"><span>DISPLAY AREA</span><strong id="overview-screen-ratio">16:9</strong></div>
+            </div>
+            <div class="preview-note"><span class="note-icon">i</span> Это схема пропорций, а не захват реального экрана.</div>
+          </article>
+
+          <article class="panel quick-actions-panel">
+            <div class="panel-kicker">БЫСТРЫЙ ДОСТУП</div>
+            <h2>Что будем делать?</h2>
+            <button class="quick-action" data-open-view="editor" type="button">
+              <span class="quick-action-icon">⌗</span>
+              <span><strong>Изменить область</strong><small>Ширина, высота и смещение</small></span>
+              <span class="quick-arrow">→</span>
+            </button>
+            <button class="quick-action" data-open-view="compare" type="button">
+              <span class="quick-action-icon">⇄</span>
+              <span><strong>Сравнить варианты</strong><small>Посмотреть разницу A и B</small></span>
+              <span class="quick-arrow">→</span>
+            </button>
+            <button class="quick-action" data-open-view="presets" type="button">
+              <span class="quick-action-icon">▤</span>
+              <span><strong>Открыть пресеты</strong><small>Стартовые конфигурации</small></span>
+              <span class="quick-arrow">→</span>
+            </button>
+          </article>
+
+          <article class="panel insight-panel">
+            <div class="insight-decoration">✳</div>
+            <div class="panel-kicker">AREA NOTE / 001</div>
+            <h2>Меньше не всегда лучше.</h2>
+            <p>Размер области влияет на физическое расстояние движения пера. Комфорт зависит от привычки, контроля и выбранного соотношения сторон.</p>
+            <button class="text-action" data-open-view="editor" type="button">Начать эксперимент <span>↗</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-editor" data-view-panel="editor">
+        <div class="page-heading compact-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> AREA EDITOR / 02</div>
+            <h1>Редактор <span>области.</span></h1>
+            <p class="page-description">Меняй параметры и наблюдай за результатом. Все значения здесь — визуальная модель, они не меняют настройки драйвера.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-quiet" id="editor-reset" type="button">Сбросить</button>
+            <button class="button button-primary" id="save-config" type="button">Сохранить конфиг <span>＋</span></button>
+          </div>
+        </div>
+
+        <div class="editor-layout">
+          <div class="editor-controls-column">
+            <article class="panel control-panel">
+              <div class="panel-header">
+                <div><div class="panel-kicker">01 / AREA DIMENSIONS</div><h2>Размеры области</h2></div>
+                <span class="unit-tag">MILLIMETERS</span>
+              </div>
+              <div class="dimension-control">
+                <div class="control-label-line"><label for="area-width">Ширина</label><span>W</span></div>
+                <div class="number-and-slider">
+                  <div class="number-input-wrap"><input id="area-width" type="number" min="20" max="152" step="0.5" value="90"><span>мм</span></div>
+                  <input id="area-width-range" class="range-input" type="range" min="20" max="152" step="0.5" value="90" aria-label="Ширина области">
+                </div>
+                <div class="range-limits"><span>20 мм</span><span id="width-limit">152 мм</span></div>
+              </div>
+              <div class="dimension-control">
+                <div class="control-label-line"><label for="area-height">Высота</label><span>H</span></div>
+                <div class="number-and-slider">
+                  <div class="number-input-wrap"><input id="area-height" type="number" min="20" max="95" step="0.5" value="56"><span>мм</span></div>
+                  <input id="area-height-range" class="range-input" type="range" min="20" max="95" step="0.5" value="56" aria-label="Высота области">
+                </div>
+                <div class="range-limits"><span>20 мм</span><span id="height-limit">95 мм</span></div>
+              </div>
+              <div class="ratio-lock-row">
+                <div><strong>Сохранять пропорции</strong><small>Изменять ширину и высоту вместе</small></div>
+                <label class="switch"><input id="ratio-lock" type="checkbox"><span class="switch-track"></span></label>
+              </div>
+            </article>
+
+            <article class="panel control-panel">
+              <div class="panel-header">
+                <div><div class="panel-kicker">02 / POSITION</div><h2>Смещение области</h2></div>
+                <span class="unit-tag">MILLIMETERS</span>
+              </div>
+              <div class="offset-grid">
+                <div class="field-group"><label for="offset-x">Смещение X</label><div class="number-input-wrap"><input id="offset-x" type="number" min="-50" max="50" step="0.5" value="0"><span>мм</span></div></div>
+                <div class="field-group"><label for="offset-y">Смещение Y</label><div class="number-input-wrap"><input id="offset-y" type="number" min="-50" max="50" step="0.5" value="0"><span>мм</span></div></div>
+              </div>
+              <p class="field-hint">Смещение показано условно относительно центра поверхности планшета.</p>
+              <div class="center-control-row"><button class="button button-quiet button-small" id="center-offset" type="button">Вернуть в центр</button></div>
+            </article>
+
+            <article class="panel control-panel">
+              <div class="panel-header">
+                <div><div class="panel-kicker">03 / DEVICE SURFACE</div><h2>Поверхность планшета</h2></div>
+                <span class="unit-tag">CUSTOM</span>
+              </div>
+              <div class="offset-grid">
+                <div class="field-group"><label for="tablet-width">Полная ширина</label><div class="number-input-wrap"><input id="tablet-width" type="number" min="50" max="400" step="1" value="152"><span>мм</span></div></div>
+                <div class="field-group"><label for="tablet-height">Полная высота</label><div class="number-input-wrap"><input id="tablet-height" type="number" min="40" max="300" step="1" value="95"><span>мм</span></div></div>
+              </div>
+              <div class="device-preset-row"><span>Быстрый выбор</span><button class="inline-link" id="tablet-default" type="button">152 × 95 мм</button></div>
+            </article>
+          </div>
+
+          <div class="editor-preview-column">
+            <article class="panel live-preview-panel">
+              <div class="panel-header">
+                <div><div class="panel-kicker">LIVE PREVIEW / TABLET</div><h2>Физическая область</h2></div>
+                <span class="live-label"><span></span> LIVE</span>
+              </div>
+              <div class="tablet-stage">
+                <div class="tablet-device" id="tablet-device">
+                  <div class="tablet-surface-grid"></div>
+                  <div class="tablet-active-area" id="tablet-active-area">
+                    <span class="tablet-area-handle handle-tl"></span><span class="tablet-area-handle handle-tr"></span>
+                    <span class="tablet-area-handle handle-bl"></span><span class="tablet-area-handle handle-br"></span>
+                    <span class="tablet-area-center"></span>
+                    <span class="tablet-area-measure" id="tablet-area-measure">90 × 56 мм</span>
+                  </div>
+                  <span class="tablet-axis tablet-axis-x">X</span><span class="tablet-axis tablet-axis-y">Y</span>
+                </div>
+              </div>
+              <div class="preview-legend"><span><i class="legend-area"></i> Активная область</span><span><i class="legend-surface"></i> Поверхность планшета</span></div>
+            </article>
+
+            <article class="panel live-preview-panel monitor-preview-panel">
+              <div class="panel-header">
+                <div><div class="panel-kicker">LIVE PREVIEW / DISPLAY</div><h2>Соотношение с монитором</h2></div>
+                <span class="unit-tag" id="display-ratio-tag">16:9</span>
+              </div>
+              <div class="monitor-stage">
+                <div class="monitor-bezel">
+                  <div class="monitor-screen" id="monitor-screen">
+                    <div class="monitor-screen-grid"></div>
+                    <div class="monitor-cursor-demo" id="monitor-cursor-demo"><span></span></div>
+                    <div class="monitor-center-mark"></div>
+                  </div>
+                </div>
+                <div class="monitor-stand"></div><div class="monitor-foot"></div>
+              </div>
+              <div class="ratio-analysis">
+                <div><span>Область</span><strong id="editor-area-ratio">1.61 : 1</strong></div>
+                <div><span>Монитор</span><strong id="editor-monitor-ratio">1.78 : 1</strong></div>
+                <div><span>Разница</span><strong id="ratio-difference">9.6%</strong></div>
+              </div>
+              <div class="analysis-message" id="ratio-message"><span>i</span><p>Сравни пропорции области и дисплея. Это справочная оценка, а не автоматическая рекомендация.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-compare" data-view-panel="compare">
+        <div class="page-heading compact-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> CONFIG COMPARISON / 03</div>
+            <h1>Два варианта.<br><span>Один выбор.</span></h1>
+            <p class="page-description">Сохрани два варианта и сравнивай значения рядом. Никаких рейтингов «лучше/хуже» — только цифры.</p>
+          </div>
+          <div class="heading-actions"><button class="button button-primary" id="capture-compare" type="button">Записать текущую в B <span>＋</span></button></div>
+        </div>
+        <div class="comparison-grid">
+          <article class="panel compare-card">
+            <div class="compare-card-top"><span class="compare-letter">A</span><span class="status-pill status-neutral">БАЗА</span></div>
+            <h2>Вариант A</h2>
+            <p class="compare-subtitle">Сохранённая базовая конфигурация</p>
+            <div class="compare-big-value" id="compare-a-size">90 × 56 <small>мм</small></div>
+            <div class="compare-visual" id="compare-a-visual"><span></span></div>
+            <div class="compare-data-list">
+              <div><span>Соотношение</span><strong id="compare-a-ratio">1.61 : 1</strong></div>
+              <div><span>Ширина от поверхности</span><strong id="compare-a-width">59.2%</strong></div>
+              <div><span>Высота от поверхности</span><strong id="compare-a-height">58.9%</strong></div>
+              <div><span>Смещение X / Y</span><strong id="compare-a-offset">0 / 0 мм</strong></div>
+            </div>
+            <button class="button button-outline button-full" id="set-a-current" type="button">Заменить A текущими</button>
+          </article>
+          <article class="panel compare-card compare-card-b">
+            <div class="compare-card-top"><span class="compare-letter">B</span><span class="status-pill status-accent">ЭКСПЕРИМЕНТ</span></div>
+            <h2>Вариант B</h2>
+            <p class="compare-subtitle">Второй вариант для проверки</p>
+            <div class="compare-big-value" id="compare-b-size">100 × 62 <small>мм</small></div>
+            <div class="compare-visual compare-visual-b" id="compare-b-visual"><span></span></div>
+            <div class="compare-data-list">
+              <div><span>Соотношение</span><strong id="compare-b-ratio">1.61 : 1</strong></div>
+              <div><span>Ширина от поверхности</span><strong id="compare-b-width">65.8%</strong></div>
+              <div><span>Высота от поверхности</span><strong id="compare-b-height">65.3%</strong></div>
+              <div><span>Смещение X / Y</span><strong id="compare-b-offset">0 / 0 мм</strong></div>
+            </div>
+            <button class="button button-outline button-full" id="set-b-current" type="button">Заменить B текущими</button>
+          </article>
+        </div>
+        <article class="panel diff-panel">
+          <div class="panel-header"><div><div class="panel-kicker">DELTA ANALYSIS</div><h2>Разница параметров</h2></div><span class="unit-tag">B − A</span></div>
+          <div class="diff-grid">
+            <div><span>Ширина</span><strong id="diff-width">+10 мм</strong></div>
+            <div><span>Высота</span><strong id="diff-height">+6 мм</strong></div>
+            <div><span>Смещение X</span><strong id="diff-x">0 мм</strong></div>
+            <div><span>Смещение Y</span><strong id="diff-y">0 мм</strong></div>
+          </div>
+          <p class="panel-footnote">Сравнение показывает арифметическую разницу между сохранёнными наборами параметров.</p>
+        </article>
+      </section>
+
+      <section class="view" id="view-presets" data-view-panel="presets">
+        <div class="page-heading compact-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> STARTING POINTS / 04</div><h1>Библиотека <span>пресетов.</span></h1><p class="page-description">Это не рейтинги и не «идеальные настройки». Используй варианты как отправную точку для собственных тестов.</p></div>
+        </div>
+        <div class="preset-intro panel"><div class="preset-intro-icon">✳</div><div><strong>Сначала сохрани свою текущую область.</strong><p>Пресет загрузится в редактор, но не повлияет на настройки планшета или osu!.</p></div></div>
+        <div class="preset-grid" id="preset-grid">
+          <article class="preset-card panel" data-preset="balanced"><div class="preset-topline"><span>PRESET 01</span><span class="preset-dot"></span></div><h2>Balanced</h2><p>Условная отправная точка с умеренным размером и распространённой пропорцией.</p><div class="preset-card-size">90 × 56 <small>мм</small></div><button class="button button-outline button-full" data-load-preset="balanced" type="button">Загрузить вариант</button></article>
+          <article class="preset-card panel" data-preset="compact"><div class="preset-topline"><span>PRESET 02</span><span class="preset-dot"></span></div><h2>Compact</h2><p>Более компактная область. Физическое перемещение пера на то же расстояние будет другим.</p><div class="preset-card-size">75 × 47 <small>мм</small></div><button class="button button-outline button-full" data-load-preset="compact" type="button">Загрузить вариант</button></article>
+          <article class="preset-card panel" data-preset="wide"><div class="preset-topline"><span>PRESET 03</span><span class="preset-dot"></span></div><h2>Wide</h2><p>Более широкая конфигурация для эксперимента с формой области.</p><div class="preset-card-size">105 × 59 <small>мм</small></div><button class="button button-outline button-full" data-load-preset="wide" type="button">Загрузить вариант</button></article>
+          <article class="preset-card panel" data-preset="large"><div class="preset-topline"><span>PRESET 04</span><span class="preset-dot"></span></div><h2>Large</h2><p>Увеличенная область. Подходит для сравнения с меньшими вариантами.</p><div class="preset-card-size">115 × 72 <small>мм</small></div><button class="button button-outline button-full" data-load-preset="large" type="button">Загрузить вариант</button></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-history" data-view-panel="history">
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> LOCAL LOG / 05</div><h1>История <span>экспериментов.</span></h1><p class="page-description">Список последних конфигураций, которые ты сохранял в этом браузере.</p></div><div class="heading-actions"><button class="button button-quiet" id="clear-history" type="button">Очистить историю</button></div></div>
+        <article class="panel history-panel"><div class="panel-header"><div><div class="panel-kicker">RECENT CONFIGURATIONS</div><h2>Сохранённые варианты</h2></div><span class="unit-tag" id="history-count">0 ITEMS</span></div><div id="history-list" class="history-list"><div class="empty-state"><span>◷</span><strong>Пока нет записей</strong><p>Сохрани конфигурацию в редакторе, и она появится здесь.</p></div></div></article>
+      </section>
+
+      <section class="view" id="view-settings" data-view-panel="settings">
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PREFERENCES / 06</div><h1>Параметры <span>лаборатории.</span></h1><p class="page-description">Настрой единицы измерения, экран и локальное хранение данных.</p></div></div>
+        <div class="settings-layout">
+          <article class="panel settings-card"><div class="panel-kicker">DISPLAY SETUP</div><h2>Монитор</h2><p>Укажи соотношение сторон экрана, для которого строится предпросмотр.</p><div class="settings-fields"><div class="field-group"><label for="screen-width">Ширина экрана</label><div class="number-input-wrap"><input id="screen-width" type="number" min="640" max="10000" step="1" value="1920"><span>px</span></div></div><div class="field-group"><label for="screen-height">Высота экрана</label><div class="number-input-wrap"><input id="screen-height" type="number" min="480" max="10000" step="1" value="1080"><span>px</span></div></div></div><div class="settings-result"><span>Текущее соотношение</span><strong id="settings-screen-ratio">16:9</strong></div></article>
+          <article class="panel settings-card"><div class="panel-kicker">DATA CONTROL</div><h2>Данные и экспорт</h2><p>Все данные остаются в локальном хранилище браузера. Их можно экспортировать в JSON.</p><div class="settings-button-stack"><button class="button button-outline button-full" id="export-data" type="button">Экспортировать настройки (.json) <span>↓</span></button><label class="button button-outline button-full file-button" for="import-data">Импортировать настройки (.json) <span>↑</span><input id="import-data" type="file" accept="application/json,.json"></label><button class="button button-danger button-full" id="reset-all-data" type="button">Сбросить все локальные данные</button></div></article>
+          <article class="panel settings-card settings-info-card"><div class="panel-kicker">ABOUT THIS PROJECT</div><h2>Что умеет Area Forge</h2><ul class="feature-list"><li>Рассчитывает пропорции и проценты поверхности.</li><li>Показывает схематичный предпросмотр области.</li><li>Сравнивает два набора параметров.</li><li>Сохраняет конфигурации в браузере.</li><li>Экспортирует и импортирует JSON.</li></ul><div class="disclaimer-block"><strong>Важно</strong><p>Сайт не подключается к драйверу планшета, не считывает движения пера и не меняет настройки osu!. Все действия выполняются только внутри страницы.</p></div></article>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span>OSU! AREA FORGE</span><span>MADE FOR EXPERIMENTS, NOT MAGIC.</span><span><a href="https://www.donationalerts.com/c/gnev04" target="_blank" rel="noopener noreferrer">Альтернативная поддержка</a></span><span>© 2026</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="save-dialog" id="save-dialog">
+    <form method="dialog" id="save-form">
+      <div class="dialog-top"><span class="panel-kicker">SAVE CONFIGURATION</span><button class="dialog-close" value="cancel" aria-label="Закрыть">×</button></div>
+      <h2>Назови этот вариант</h2>
+      <p>Название поможет найти конфигурацию в истории.</p>
+      <label class="dialog-label" for="config-name">Название</label>
+      <input class="dialog-input" id="config-name" maxlength="36" value="Мой вариант" required>
+      <div class="dialog-actions"><button class="button button-quiet" value="cancel">Отмена</button><button class="button button-primary" id="confirm-save" value="default">Сохранить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
