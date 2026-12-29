@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101117">
-  <meta name="description" content="OSU Area Forge — веб-лаборатория для настройки и сравнения области графического планшета.">
+  <meta name="description" content="OSU Area Forge — локальная лаборатория для настройки и сравнения области графического планшета.">
   <title>OSU Area Forge — Tablet Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
-<body>
+<body data-page="overview">
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#overview" aria-label="OSU Area Forge — главная">
@@ -25,63 +25,26 @@
 
       <div class="sidebar-caption">РАБОЧЕЕ МЕСТО</div>
       <nav class="main-nav" aria-label="Основная навигация">
-        <button class="nav-link active" data-view="overview" type="button">
-          <span class="nav-icon">◫</span>
-          <span>Обзор</span>
-          <span class="nav-indicator"></span>
-        </button>
-        <button class="nav-link" data-view="editor" type="button">
-          <span class="nav-icon">⌗</span>
-          <span>Редактор области</span>
-          <span class="nav-indicator"></span>
-        </button>
-        <button class="nav-link" data-view="compare" type="button">
-          <span class="nav-icon">⇄</span>
-          <span>Сравнение</span>
-          <span class="nav-indicator"></span>
-        </button>
-        <button class="nav-link" data-view="presets" type="button">
-          <span class="nav-icon">▤</span>
-          <span>Пресеты</span>
-          <span class="nav-indicator"></span>
-        </button>
-        <button class="nav-link" data-view="history" type="button">
-          <span class="nav-icon">◷</span>
-          <span>История</span>
-          <span class="nav-indicator"></span>
-        </button>
+        <a class="nav-link" data-view="overview" href="index.html"><span class="nav-icon">◫</span><span>Обзор</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" data-view="editor" href="editor.html"><span class="nav-icon">⌗</span><span>Редактор области</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" data-view="visualization" href="visualization.html"><span class="nav-icon">▣</span><span>Визуализация</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" data-view="compare" href="comparison.html"><span class="nav-icon">⇄</span><span>Сравнение</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" data-view="presets" href="presets.html"><span class="nav-icon">▤</span><span>Пресеты</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" data-view="history" href="history.html"><span class="nav-icon">◷</span><span>История</span><span class="nav-indicator"></span></a>
       </nav>
 
       <div class="sidebar-caption sidebar-caption-spaced">СИСТЕМА</div>
       <nav class="main-nav" aria-label="Системная навигация">
-        <button class="nav-link" data-view="settings" type="button">
-          <span class="nav-icon">⚙</span>
-          <span>Настройки</span>
-          <span class="nav-indicator"></span>
-        </button>
+        <a class="nav-link" data-view="settings" href="settings.html"><span class="nav-icon">⚙</span><span>Настройки</span><span class="nav-indicator"></span></a>
+        <a class="nav-link support-nav-link" href="https://www.donationalerts.com/r/gnev04" target="_blank" rel="noopener noreferrer"><span class="nav-icon">♡</span><span>Поддержать автора</span><span class="nav-indicator"></span></a>
       </nav>
 
       <div class="sidebar-bottom">
-        <section class="support-card" aria-label="Поддержать создателя">
-          <div class="support-card-heading">
-            <span class="support-icon" aria-hidden="true">♥</span>
-            <div>
-              <strong>Нравится Area Forge?</strong>
-              <small>Поддержи развитие проекта</small>
-            </div>
-          </div>
-          <a class="support-button" href="https://www.donationalerts.com/r/gnev04" target="_blank" rel="noopener noreferrer">
-            <span>Поддержать создателя</span><span aria-hidden="true">↗</span>
-          </a>
-          <a class="support-alternative" href="https://www.donationalerts.com/c/gnev04" target="_blank" rel="noopener noreferrer">
-            Альтернативная ссылка
-          </a>
-        </section>
         <div class="connection-card">
           <span class="connection-dot"></span>
           <div>
-            <strong>Веб-лаборатория</strong>
-            <small>Работает прямо в браузере</small>
+            <strong>Хранение в браузере</strong>
+            <small>Синхронизация между устройствами не включена</small>
           </div>
         </div>
         <div class="sidebar-version">
@@ -99,7 +62,6 @@
           <strong id="breadcrumb-current">OVERVIEW</strong>
         </div>
         <div class="topbar-actions">
-          <a class="support-mobile" href="https://www.donationalerts.com/r/gnev04" target="_blank" rel="noopener noreferrer">♥ Поддержать</a>
           <div class="live-status"><span></span> ВСЁ СОХРАНЕНО</div>
           <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
           <button class="avatar-button" type="button" aria-label="Профиль">AF</button>
@@ -388,24 +350,12 @@
         <div class="settings-layout">
           <article class="panel settings-card"><div class="panel-kicker">DISPLAY SETUP</div><h2>Монитор</h2><p>Укажи соотношение сторон экрана, для которого строится предпросмотр.</p><div class="settings-fields"><div class="field-group"><label for="screen-width">Ширина экрана</label><div class="number-input-wrap"><input id="screen-width" type="number" min="640" max="10000" step="1" value="1920"><span>px</span></div></div><div class="field-group"><label for="screen-height">Высота экрана</label><div class="number-input-wrap"><input id="screen-height" type="number" min="480" max="10000" step="1" value="1080"><span>px</span></div></div></div><div class="settings-result"><span>Текущее соотношение</span><strong id="settings-screen-ratio">16:9</strong></div></article>
           <article class="panel settings-card"><div class="panel-kicker">DATA CONTROL</div><h2>Данные и экспорт</h2><p>Все данные остаются в локальном хранилище браузера. Их можно экспортировать в JSON.</p><div class="settings-button-stack"><button class="button button-outline button-full" id="export-data" type="button">Экспортировать настройки (.json) <span>↓</span></button><label class="button button-outline button-full file-button" for="import-data">Импортировать настройки (.json) <span>↑</span><input id="import-data" type="file" accept="application/json,.json"></label><button class="button button-danger button-full" id="reset-all-data" type="button">Сбросить все локальные данные</button></div></article>
-          <article class="panel settings-card settings-info-card"><div class="panel-kicker">ABOUT THIS PROJECT</div><h2>Что умеет Area Forge</h2><ul class="feature-list"><li>Рассчитывает пропорции и проценты поверхности.</li><li>Показывает схематичный предпросмотр области.</li><li>Сравнивает два набора параметров.</li><li>Сохраняет конфигурации в браузере.</li><li>Экспортирует и импортирует JSON.</li></ul><div class="disclaimer-block"><strong>Важно</strong><p>Сайт не подключается к драйверу планшета, не считывает движения пера и не меняет настройки osu!. Все действия выполняются только внутри страницы.</p></div><div class="settings-button-stack"><button class="button button-outline button-full" id="restart-onboarding" type="button">Повторить обучение</button></div></article>
+          <article class="panel settings-card settings-info-card"><div class="panel-kicker">ABOUT THIS PROJECT</div><h2>Что умеет Area Forge</h2><ul class="feature-list"><li>Рассчитывает пропорции и проценты поверхности.</li><li>Показывает схематичный предпросмотр области.</li><li>Сравнивает два набора параметров.</li><li>Сохраняет конфигурации в браузере.</li><li>Экспортирует и импортирует JSON.</li></ul><div class="disclaimer-block"><strong>Важно</strong><p>Сайт не подключается к драйверу планшета, не считывает движения пера и не меняет настройки osu!. Все действия выполняются только внутри страницы.</p></div></article>
         </div>
       </section>
 
-      <footer class="app-footer"><span>OSU! AREA FORGE</span><span>MADE FOR EXPERIMENTS, NOT MAGIC.</span><span>© 2026</span></footer>
+      <footer class="app-footer"><span>OSU! AREA FORGE</span><span>MADE FOR EXPERIMENTS, NOT MAGIC.</span><span><a href="https://www.donationalerts.com/c/gnev04" target="_blank" rel="noopener noreferrer">Альтернативная поддержка</a></span><span>© 2026</span></footer>
     </main>
-  </div>
-
-  <div class="onboarding-backdrop" id="onboarding" hidden aria-modal="true" role="dialog" aria-labelledby="onboarding-title">
-    <section class="onboarding-card">
-      <div class="onboarding-topline"><span class="panel-kicker">AREA FORGE / QUICK START</span><button class="onboarding-close" id="onboarding-close" type="button" aria-label="Закрыть обучение">×</button></div>
-      <div class="onboarding-progress"><span id="onboarding-progress-fill"></span></div>
-      <div class="onboarding-step" id="onboarding-step-label">ШАГ 01 / 05</div>
-      <h2 id="onboarding-title">Добро пожаловать в Area Forge.</h2>
-      <p id="onboarding-description">Это короткое знакомство с основными инструментами лаборатории.</p>
-      <div class="onboarding-tip" id="onboarding-tip">Все изменения сначала отображаются только на сайте.</div>
-      <div class="onboarding-actions"><button class="button button-quiet" id="onboarding-skip" type="button">Пропустить</button><div><button class="button button-outline" id="onboarding-back" type="button">Назад</button><button class="button button-primary" id="onboarding-next" type="button">Далее →</button></div></div>
-    </section>
   </div>
 
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
